@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Mokshya ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+  <style>
+    /* ───────────────────────────────────────────
+       CSS CUSTOM PROPERTIES & BASE
+    ─────────────────────────────────────────── */
+    :root {
+      --crimson: #c0182a;
+      --deep-red: #7b0f1a;
+      --soft-pink: #f4a8b5;
+      --gold: #d4a04a;
+      --bg: #06060a;
+      --glass: rgba(255,255,255,0.04);
+      --glass-border: rgba(192,24,42,0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: #e8d5d5;
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ───────────────────────────────────────────
+       ANIMATED GRADIENT BACKGROUND
+    ─────────────────────────────────────────── */
+    #bg-gradient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 80%, rgba(123,15,26,0.35) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(80,5,15,0.3) 0%, transparent 60%),
+        var(--bg);
+      animation: bgPulse 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgPulse {
+      from { opacity: 0.8; }
+      to   { opacity: 1; }
+    }
+
+    /* ───────────────────────────────────────────
+       PARTICLES CANVAS
+    ─────────────────────────────────────────── */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ───────────────────────────────────────────
+       HEART RAIN CANVAS
+    ─────────────────────────────────────────── */
+    #heart-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+
+    #heart-canvas.active { opacity: 1; }
+
+    /* ───────────────────────────────────────────
+       MOUSE GLOW
+    ─────────────────────────────────────────── */
+    #mouse-glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(192,24,42,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 3;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s;
+    }
+
+    /* ───────────────────────────────────────────
+       INTRO OVERLAY
+    ─────────────────────────────────────────── */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #03030a;
+      transition: opacity 1.2s ease, visibility 1.2s ease;
+    }
+
+    #intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .intro-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      font-weight: 300;
+      font-style: italic;
+      color: #fff;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 60px rgba(192,24,42,0.7), 0 0 120px rgba(192,24,42,0.3);
+      animation: introTitleGlow 3s ease-in-out infinite alternate;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes introTitleGlow {
+      from { text-shadow: 0 0 40px rgba(192,24,42,0.6), 0 0 80px rgba(192,24,42,0.2); }
+      to   { text-shadow: 0 0 80px rgba(192,24,42,0.9), 0 0 160px rgba(192,24,42,0.5); }
+    }
+
+    .intro-sub {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--soft-pink);
+      opacity: 0.8;
+      margin-bottom: 3.5rem;
+    }
+
+    .intro-btn {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #fff;
+      border: 1px solid rgba(192,24,42,0.6);
+      background: rgba(192,24,42,0.12);
+      padding: 1rem 3rem;
+      border-radius: 100px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 30px rgba(192,24,42,0.3), inset 0 0 20px rgba(192,24,42,0.05);
+      animation: btnFloat 3s ease-in-out infinite;
+    }
+
+    .intro-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(192,24,42,0.2), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .intro-btn:hover {
+      box-shadow: 0 0 60px rgba(192,24,42,0.7), inset 0 0 30px rgba(192,24,42,0.15);
+      border-color: rgba(192,24,42,0.9);
+      transform: scale(1.05);
+    }
+
+    .intro-btn:hover::before { opacity: 1; }
+
+    @keyframes btnFloat {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+
+    /* ───────────────────────────────────────────
+       SECTION WRAPPER
+    ─────────────────────────────────────────── */
+    .section-wrap {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ───────────────────────────────────────────
+       HERO SECTION
+    ─────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+    }
+
+    .hero-spotlight {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(192,24,42,0.07) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 7vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff 0%, var(--soft-pink) 40%, var(--crimson) 80%, #fff 100%);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 6s ease infinite, heroFloat 5s ease-in-out infinite;
+      margin-bottom: 2rem;
+      letter-spacing: -0.01em;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    .hero-message {
+      max-width: 680px;
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      line-height: 2;
+      color: rgba(232,213,213,0.85);
+      font-weight: 200;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-message p { margin-bottom: 1.2em; }
+
+    /* scroll fade-in trigger */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.25s; }
+    .reveal-delay-3 { transition-delay: 0.4s; }
+    .reveal-delay-4 { transition-delay: 0.55s; }
+
+    /* ───────────────────────────────────────────
+       GLOWING DIVIDER
+    ─────────────────────────────────────────── */
+    .glow-divider {
+      width: 100%;
+      max-width: 500px;
+      margin: 4rem auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--crimson), var(--soft-pink), var(--crimson), transparent);
+      box-shadow: 0 0 20px rgba(192,24,42,0.5);
+      position: relative;
+    }
+
+    .glow-divider::before {
+      content: '❤';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.2rem;
+      color: var(--crimson);
+      text-shadow: 0 0 20px rgba(192,24,42,0.8);
+      background: var(--bg);
+      padding: 0 1rem;
+    }
+
+    /* ───────────────────────────────────────────
+       CAROUSEL SECTION
+    ─────────────────────────────────────────── */
+    #carousel-section {
+      padding: 4rem 1.5rem;
+    }
+
+    .section-label {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      text-align: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 5vw, 3.5rem);
+      font-weight: 300;
+      font-style: italic;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 3rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── CAROUSEL GLASS WRAPPER ── */
+    .carousel-glass {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 0 60px rgba(192,24,42,0.15), 0 30px 80px rgba(0,0,0,0.5);
+      padding: 1.5rem;
+    }
+
+    /* ── VIEWPORT: height controlled by JS to morph between orientations ── */
+    .carousel-viewport {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #0d0509;
+      /* default landscape height; JS will update */
+      height: 480px;
+      transition: height 0.55s cubic-bezier(0.77,0,0.18,1);
+    }
+
+    /* ── TRACK: full-width flex ── */
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.77, 0, 0.18, 1);
+    }
+
+    /* ── EACH SLIDE ── */
+    .carousel-slide {
+      flex: 0 0 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Soft cinematic blur backdrop for portrait images */
+    .carousel-slide .slide-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: blur(22px) brightness(0.35) saturate(1.4);
+      transform: scale(1.15);
+      transition: transform 6s ease;
+    }
+    .carousel-slide.active .slide-bg { transform: scale(1.25); }
+
+    /* Actual image */
+    .carousel-slide img {
+      position: relative;
+      z-index: 2;
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      transition: transform 5s ease, box-shadow 0.6s ease;
+      box-shadow: 0 8px 60px rgba(0,0,0,0.7);
+    }
+
+    .carousel-slide.active img {
+      transform: scale(1.03);
+      box-shadow: 0 12px 80px rgba(0,0,0,0.85), 0 0 40px rgba(192,24,42,0.15);
+    }
+
+    /* portrait slides: image fills height, background blur visible on sides */
+    .carousel-slide.portrait img {
+      height: 100%;
+      width: auto;
+      max-width: none;
+    }
+
+    /* landscape slides: image fills width */
+    .carousel-slide.landscape img {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+    }
+
+    /* ── Orientation badge ── */
+    .orient-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 10;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      background: rgba(0,0,0,0.4);
+      padding: 0.2rem 0.55rem;
+      border-radius: 100px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* ── Nav buttons ── */
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(192,24,42,0.5);
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .carousel-btn:hover {
+      background: rgba(192,24,42,0.4);
+      border-color: var(--crimson);
+      box-shadow: 0 0 20px rgba(192,24,42,0.5);
+    }
+
+    .carousel-btn.prev { left: 1rem; }
+    .carousel-btn.next { right: 1rem; }
+
+    /* ── Dots ── */
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(192,24,42,0.3);
+      cursor: pointer;
+      transition: all 0.35s ease;
+      flex-shrink: 0;
+    }
+
+    /* landscape dot = wider pill */
+    .dot.is-landscape {
+      width: 14px;
+      border-radius: 3px;
+    }
+
+    .dot.active {
+      background: var(--crimson);
+      box-shadow: 0 0 8px rgba(192,24,42,0.7);
+      transform: scale(1.35);
+    }
+
+    /* ── Counter badge ── */
+    .carousel-counter {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.9rem;
+      z-index: 10;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.45);
+      background: rgba(0,0,0,0.45);
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* ───────────────────────────────────────────
+       LOVE LETTER SECTION
+    ─────────────────────────────────────────── */
+    #letter-section {
+      padding: 4rem 1.5rem 6rem;
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      font-style: italic;
+      line-height: 2.1;
+      color: rgba(232,213,213,0.88);
+      text-align: left;
+    }
+
+    .letter-body p { margin-bottom: 1.8em; }
+
+    .letter-sign {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--soft-pink);
+      text-align: right;
+      margin-top: 2rem;
+    }
+
+    /* ───────────────────────────────────────────
+       FLOATING HEART BUTTON (FIXED)
+    ─────────────────────────────────────────── */
+    #heart-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      animation: heartBtnFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes heartBtnFloat {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    .heart-btn-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(192,24,42,0.6), rgba(123,15,26,0.8));
+      border: 1px solid rgba(192,24,42,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      box-shadow: 0 0 30px rgba(192,24,42,0.6), 0 0 60px rgba(192,24,42,0.2);
+      transition: all 0.3s ease;
+      animation: heartPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(192,24,42,0.6), 0 0 60px rgba(192,24,42,0.2); }
+      50%       { box-shadow: 0 0 50px rgba(192,24,42,0.9), 0 0 100px rgba(192,24,42,0.4); }
+    }
+
+    #heart-btn:hover .heart-btn-icon {
+      transform: scale(1.15);
+      box-shadow: 0 0 70px rgba(192,24,42,1), 0 0 120px rgba(192,24,42,0.5);
+    }
+
+    .heart-btn-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(232,213,213,0.6);
+    }
+
+    /* ───────────────────────────────────────────
+       MODAL
+    ─────────────────────────────────────────── */
+    #modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: rgba(0,0,0,0);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      pointer-events: none;
+      transition: background 0.5s ease, backdrop-filter 0.5s ease;
+    }
+
+    #modal-overlay.open {
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      pointer-events: all;
+    }
+
+    #modal-card {
+      background: rgba(10,5,8,0.85);
+      border: 1px solid rgba(192,24,42,0.35);
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 80px rgba(192,24,42,0.25), 0 40px 100px rgba(0,0,0,0.6);
+      position: relative;
+      transform: scale(0.8);
+      opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+      overflow: hidden;
+    }
+
+    #modal-overlay.open #modal-card {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .modal-hearts-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 300;
+      font-style: italic;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 30px rgba(192,24,42,0.5);
+    }
+
+    .modal-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      font-style: italic;
+      line-height: 2;
+      color: rgba(232,213,213,0.85);
+      margin-bottom: 2rem;
+    }
+
+    .modal-close {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(232,213,213,0.5);
+      background: transparent;
+      border: 1px solid rgba(192,24,42,0.3);
+      padding: 0.7rem 2rem;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .modal-close:hover {
+      border-color: var(--crimson);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(192,24,42,0.3);
+    }
+
+    /* ───────────────────────────────────────────
+       AUDIO
+    ─────────────────────────────────────────── */
+    #audio-el { display: none; }
+
+    /* ───────────────────────────────────────────
+       FOOTER
+    ─────────────────────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 3rem 1rem 8rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: rgba(192,24,42,0.4);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     AUDIO
+═══════════════════════════════════════ -->
+<audio id="audio-el" loop src="song.mp3"></audio>
+
+<!-- ══════════════════════════════════════
+     BACKGROUND LAYERS
+═══════════════════════════════════════ -->
+<div id="bg-gradient"></div>
+<canvas id="particles-canvas"></canvas>
+<canvas id="heart-canvas"></canvas>
+<div id="mouse-glow"></div>
+
+<!-- ══════════════════════════════════════
+     INTRO OVERLAY
+═══════════════════════════════════════ -->
+<div id="intro-overlay">
+  <p class="intro-title" style="opacity:0;animation:introTitleGlow 3s ease-in-out infinite alternate,fadeInUp 1.2s 0.3s forwards;">For The Most Beautiful Soul ❤️</p>
+  <p class="intro-sub" style="opacity:0;animation:fadeInUp 1.2s 1s forwards;">A Birthday Surprise For Mokshya</p>
+  <button class="intro-btn" id="enter-btn" style="opacity:0;animation:fadeInUp 1.2s 1.8s forwards, btnFloat 3s 3s ease-in-out infinite;">
+    Tap To Enter My Love
+  </button>
+</div>
+
+<style>
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(25px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+</style>
+
+<!-- ══════════════════════════════════════
+     MAIN CONTENT
+═══════════════════════════════════════ -->
+<main>
+
+  <!-- ── HERO ─────────────────────────── -->
+  <section id="hero" class="section-wrap">
+    <div class="hero-spotlight"></div>
+
+    <h1 class="hero-heading reveal">
+      Happy Birthday<br />My Love, Mokshya ❤️
+    </h1>
+
+    <div class="hero-message">
+      <p class="reveal reveal-delay-1">
+        Today, the universe pauses to celebrate the day you arrived —
+        the day everything quietly became more beautiful without the world quite knowing why.
+      </p>
+      <p class="reveal reveal-delay-2">
+        You are not just someone I love. You are the feeling I never knew I was searching for —
+        the silence that finally made sense, the warmth that made home feel like a choice I made every single day.
+      </p>
+      <p class="reveal reveal-delay-3">
+        On this birthday, I don't just want to wish you joy.
+        I want to give you every quiet moment of knowing — knowing you are deeply seen,
+        deeply loved, and deeply treasured, not just today, but always.
+      </p>
+      <p class="reveal reveal-delay-4">
+        Happy Birthday, my love. You deserve every soft and beautiful thing this world has to offer.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── DIVIDER ───────────────────────── -->
+  <div class="glow-divider section-wrap reveal"></div>
+
+  <!-- ── CAROUSEL ─────────────────────── -->
+  <section id="carousel-section" class="section-wrap">
+    <p class="section-label reveal">Our Story</p>
+    <h2 class="section-title reveal">Every Moment With You</h2>
+
+    <div class="carousel-glass reveal">
+      <div class="carousel-viewport" id="carousel-viewport">
+        <div class="carousel-track" id="carousel-track">
+          <!-- Slides injected by JS -->
+        </div>
+        <button class="carousel-btn prev" id="carousel-prev">&#8592;</button>
+        <button class="carousel-btn next" id="carousel-next">&#8594;</button>
+        <div class="carousel-counter" id="carousel-counter">1 / 20</div>
+      </div>
+      <div class="carousel-dots" id="carousel-dots"></div>
+    </div>
+  </section>
+
+  <!-- ── DIVIDER ───────────────────────── -->
+  <div class="glow-divider section-wrap reveal"></div>
+
+  <!-- ── LOVE LETTER ───────────────────── -->
+  <section id="letter-section" class="section-wrap">
+    <p class="section-label reveal">Written From The Heart</p>
+    <h2 class="section-title reveal">To My Beautiful Mokshya</h2>
+
+    <div class="letter-body">
+      <p class="reveal reveal-delay-1">
+        My dearest Mokshya,
+      </p>
+      <p class="reveal reveal-delay-2">
+        There are things I feel for you that language keeps failing me on. Not because the words
+        don't exist, but because what I feel is larger than sentences — it lives in the way
+        I reach for your name first whenever something beautiful happens, or the way
+        your laugh still catches me off guard and makes the whole world feel a little kinder.
+      </p>
+      <p class="reveal reveal-delay-3">
+        Before you, I thought love was supposed to be dramatic — all storms and electricity.
+        What you showed me is that real love is quieter. It is steadier. It is the kind of warmth
+        that doesn't announce itself, but simply stays. You stayed. And in that staying, you
+        rearranged something inside me that I didn't even know was out of place.
+      </p>
+      <p class="reveal">
+        I admire you — not in the way people admire things from a distance, but the way you admire
+        something you get to be close to every day and still find yourself amazed by. The way
+        you carry yourself through hard days. The way you are gentle with people. The way
+        you love so honestly, without making a performance of it.
+      </p>
+      <p class="reveal">
+        I dream about our future the way I dream about good weather — with calm certainty.
+        I don't know every detail, but I know the feeling of it. I know it is somewhere
+        full of laughter and unhurried mornings and the kind of ordinary days that will
+        quietly become the best chapters of my life.
+      </p>
+      <p class="reveal">
+        On your birthday, I want you to feel — really feel — that you changed my life.
+        Not in a story you tell people, but in the deep and private way that only
+        the two of us understand. You made me want to be softer, and braver, and more present.
+        You make me want to show up — for you, and for myself.
+      </p>
+      <p class="reveal">
+        So today, every candle lit, every wish whispered, every bit of joy that finds its way to you —
+        know that behind it all is me, loving you as fully as I know how.
+      </p>
+      <p class="letter-sign reveal">
+        Forever yours, with everything I have,<br />Your love ❤️
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ───────────────────────── -->
+<footer class="section-wrap">
+  Made with love · For Mokshya · Always ❤️
+</footer>
+
+<!-- ── FLOATING HEART BUTTON ────────── -->
+<div id="heart-btn">
+  <div class="heart-btn-icon">❤️</div>
+  <span class="heart-btn-label">Open My Heart</span>
+</div>
+
+<!-- ══════════════════════════════════════
+     MODAL
+═══════════════════════════════════════ -->
+<div id="modal-overlay">
+  <div id="modal-card">
+    <canvas class="modal-hearts-canvas" id="modal-hearts-canvas"></canvas>
+    <p class="modal-title">A Secret Just For You ✨</p>
+    <div class="modal-body">
+      <p>
+        If I could bottle one single feeling and give it to you as a birthday gift,
+        it would be this one — the feeling you've given me every day since I fell for you.
+        It's not a grand feeling. It's the quiet, unshakeable certainty of: <em>this is where I belong.</em>
+      </p>
+      <p>
+        You are my favourite surprise, Mokshya. The one I never saw coming and never want to recover from.
+        I love you — not just today, not just on the days that are easy — but on the days that are complicated
+        and tired and ordinary. Especially those.
+      </p>
+      <p>
+        Happy Birthday, my love. The world is genuinely more beautiful because you are in it. ❤️
+      </p>
+    </div>
+    <button class="modal-close" id="modal-close">Close</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════ -->
+<script>
+/* ═══════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════ */
+function rand(min, max) { return Math.random() * (max - min) + min; }
+function randInt(min, max) { return Math.floor(rand(min, max + 1)); }
+
+/* ═══════════════════════════════════════
+   MOUSE GLOW
+═══════════════════════════════════════ */
+const mouseGlow = document.getElementById('mouse-glow');
+document.addEventListener('mousemove', e => {
+  mouseGlow.style.left = e.clientX + 'px';
+  mouseGlow.style.top  = e.clientY + 'px';
+});
+
+/* ═══════════════════════════════════════
+   BACKGROUND PARTICLES
+═══════════════════════════════════════ */
+(function() {
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x  = rand(0, W);
+      this.y  = rand(0, H);
+      this.r  = rand(0.5, 2.5);
+      this.vx = rand(-0.2, 0.2);
+      this.vy = rand(-0.15, 0.1);
+      this.alpha = rand(0.1, 0.4);
+      this.color = Math.random() > 0.5 ? '#c0182a' : '#f4a8b5';
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+    }
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = this.alpha;
+      ctx.fillStyle = this.color;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ═══════════════════════════════════════
+   HEART RAIN SYSTEM
+═══════════════════════════════════════ */
+const heartCanvas  = document.getElementById('heart-canvas');
+const heartCtx     = heartCanvas.getContext('2d');
+let heartW, heartH, hearts = [], heartRainActive = false;
+
+function resizeHeart() {
+  heartW = heartCanvas.width  = window.innerWidth;
+  heartH = heartCanvas.height = window.innerHeight;
+}
+resizeHeart();
+window.addEventListener('resize', resizeHeart);
+
+class Heart {
+  constructor() { this.reset(true); }
+  reset(initial = false) {
+    this.x      = rand(0, heartW);
+    this.y      = initial ? rand(-heartH, 0) : rand(-60, -10);
+    this.size   = rand(10, 28);
+    this.vx     = rand(-0.4, 0.4);
+    this.vy     = rand(1.2, 3.2);
+    this.alpha  = rand(0.25, 0.85);
+    this.rotate = rand(-30, 30);
+    this.spin   = rand(-0.5, 0.5);
+    this.color  = `hsl(${rand(340, 360)}, ${rand(70,100)}%, ${rand(45,65)}%)`;
+  }
+  update(scrollY) {
+    this.x      += this.vx + Math.sin(Date.now() * 0.0005 + this.x) * 0.15;
+    this.y      += this.vy;
+    this.rotate += this.spin;
+    if (this.y > heartH + 40) this.reset();
+  }
+  draw() {
+    heartCtx.save();
+    heartCtx.globalAlpha = this.alpha;
+    heartCtx.fillStyle   = this.color;
+    heartCtx.translate(this.x, this.y);
+    heartCtx.rotate(this.rotate * Math.PI / 180);
+    heartCtx.font = `${this.size}px serif`;
+    heartCtx.textAlign = 'center';
+    heartCtx.fillText('❤', 0, 0);
+    heartCtx.restore();
+  }
+}
+
+for (let i = 0; i < 50; i++) hearts.push(new Heart());
+
+let scrollYval = 0;
+window.addEventListener('scroll', () => { scrollYval = window.scrollY; });
+
+function heartLoop() {
+  heartCtx.clearRect(0, 0, heartW, heartH);
+  if (heartRainActive) {
+    hearts.forEach(h => { h.update(scrollYval); h.draw(); });
+  }
+  requestAnimationFrame(heartLoop);
+}
+heartLoop();
+
+function startHeartRain() {
+  heartRainActive = true;
+  heartCanvas.classList.add('active');
+}
+
+/* ═══════════════════════════════════════
+   MUSIC
+═══════════════════════════════════════ */
+const audio = document.getElementById('audio-el');
+
+function tryAutoplay() {
+  audio.play().catch(() => { /* blocked — user will trigger via button */ });
+}
+
+/* ═══════════════════════════════════════
+   INTRO OVERLAY
+═══════════════════════════════════════ */
+const overlay  = document.getElementById('intro-overlay');
+const enterBtn = document.getElementById('enter-btn');
+
+// Try autoplay when page loads
+window.addEventListener('load', tryAutoplay);
+
+enterBtn.addEventListener('click', () => {
+  overlay.classList.add('hidden');
+  audio.play().catch(() => {});
+  startHeartRain();
+});
+
+/* ═══════════════════════════════════════
+   CAROUSEL  — 3 landscape + 17 portrait
+   landscape images: image1, image2, image3
+   portrait  images: image4 … image20
+═══════════════════════════════════════ */
+(function() {
+  const total    = 20;
+  // First 3 are landscape (16:9), rest are portrait (9:16)
+  // Change this array if your landscape images are in different positions
+  const landscapeSet = new Set([0, 1, 2]); // 0-based indices
+
+  const track    = document.getElementById('carousel-track');
+  const dotsWrap = document.getElementById('carousel-dots');
+  const prevBtn  = document.getElementById('carousel-prev');
+  const nextBtn  = document.getElementById('carousel-next');
+  const counter  = document.getElementById('carousel-counter');
+  const viewport = document.getElementById('carousel-viewport');
+
+  let current  = 0;
+  let autoTimer = null;
+
+  /* ── Heights for each orientation ── */
+  function landscapeH() {
+    const vw = Math.min(window.innerWidth - 48, 960 - 48); // 48 = 2×1.5rem padding
+    return Math.round(vw * (9 / 16));
+  }
+  function portraitH() {
+    // Tall enough to show portrait nicely, capped so it doesn't overflow screen
+    return Math.min(Math.round(window.innerHeight * 0.72), 680);
+  }
+
+  /* ── Build slides ── */
+  for (let i = 0; i < total; i++) {
+    const isLandscape = landscapeSet.has(i);
+
+    // Slide wrapper
+    const slide = document.createElement('div');
+    slide.className = `carousel-slide ${isLandscape ? 'landscape' : 'portrait'}`;
+    slide.dataset.index = i;
+
+    // Blurred background (visible on portrait with black bars)
+    const bg = document.createElement('div');
+    bg.className = 'slide-bg';
+    bg.style.backgroundImage = `url('image${i + 1}.jpg')`;
+    slide.appendChild(bg);
+
+    // Orientation badge
+    const badge = document.createElement('div');
+    badge.className = 'orient-badge';
+    badge.textContent = isLandscape ? '⬛ Landscape' : '▬ Portrait';
+    slide.appendChild(badge);
+
+    // Image
+    const img = document.createElement('img');
+    img.src     = `image${i + 1}.jpg`;
+    img.alt     = `Memory ${i + 1}`;
+    img.loading = i < 4 ? 'eager' : 'lazy';
+    slide.appendChild(img);
+
+    track.appendChild(slide);
+
+    // Dot (pill for landscape, circle for portrait)
+    const dot = document.createElement('div');
+    dot.className = `dot ${isLandscape ? 'is-landscape' : ''}`;
+    dot.dataset.index = i;
+    dot.addEventListener('click', () => { goTo(i); resetAuto(); });
+    dotsWrap.appendChild(dot);
+  }
+
+  /* ── Navigate to a slide ── */
+  function goTo(index) {
+    const slides = track.querySelectorAll('.carousel-slide');
+    slides[current].classList.remove('active');
+
+    current = ((index % total) + total) % total;
+
+    const isLandscape = landscapeSet.has(current);
+    slides[current].classList.add('active');
+
+    // Slide track
+    track.style.transform = `translateX(-${current * 100}%)`;
+
+    // Morph viewport height smoothly
+    viewport.style.height = (isLandscape ? landscapeH() : portraitH()) + 'px';
+
+    // Update dots
+    dotsWrap.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+
+    // Update counter
+    counter.textContent = `${current + 1} / ${total}`;
+  }
+
+  /* ── Init ── */
+  viewport.style.height = landscapeH() + 'px'; // first slide is landscape
+  goTo(0);
+
+  /* ── Resize handler ── */
+  window.addEventListener('resize', () => {
+    const isLandscape = landscapeSet.has(current);
+    viewport.style.height = (isLandscape ? landscapeH() : portraitH()) + 'px';
+  });
+
+  /* ── Controls ── */
+  prevBtn.addEventListener('click', () => { goTo(current - 1); resetAuto(); });
+  nextBtn.addEventListener('click', () => { goTo(current + 1); resetAuto(); });
+
+  function startAuto() { autoTimer = setInterval(() => goTo(current + 1), 3800); }
+  function resetAuto()  { clearInterval(autoTimer); startAuto(); }
+  startAuto();
+
+  /* ── Touch / swipe ── */
+  let touchStartX = 0;
+  viewport.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  viewport.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) { goTo(diff > 0 ? current + 1 : current - 1); resetAuto(); }
+  }, { passive: true });
+})();
+
+/* ═══════════════════════════════════════
+   MODAL MINI HEARTS
+═══════════════════════════════════════ */
+(function() {
+  const canvas = document.getElementById('modal-hearts-canvas');
+  const ctx    = canvas.getContext('2d');
+  let W, H, mHearts = [], active = false;
+
+  function resize() {
+    const card = document.getElementById('modal-card');
+    W = canvas.width  = card.offsetWidth;
+    H = canvas.height = card.offsetHeight;
+  }
+
+  class MHeart {
+    constructor() { this.reset(true); }
+    reset(init = false) {
+      this.x    = rand(0, W || 400);
+      this.y    = init ? rand(0, H || 300) : H + 10;
+      this.size = rand(6, 14);
+      this.vy   = rand(-0.5, -1.5);
+      this.vx   = rand(-0.3, 0.3);
+      this.a    = rand(0.1, 0.5);
+    }
+    update() {
+      this.y += this.vy;
+      this.x += this.vx;
+      if (this.y < -20) this.reset();
+    }
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = this.a;
+      ctx.fillStyle   = '#c0182a';
+      ctx.font        = `${this.size}px serif`;
+      ctx.fillText('❤', this.x, this.y);
+      ctx.restore();
+    }
+  }
+
+  for (let i = 0; i < 18; i++) mHearts.push(new MHeart());
+
+  function loop() {
+    if (!active) return;
+    ctx.clearRect(0, 0, W, H);
+    mHearts.forEach(h => { h.update(); h.draw(); });
+    requestAnimationFrame(loop);
+  }
+
+  window.startModalHearts = function() {
+    resize();
+    active = true;
+    loop();
+  };
+  window.stopModalHearts = function() { active = false; };
+})();
+
+/* ═══════════════════════════════════════
+   MODAL LOGIC
+═══════════════════════════════════════ */
+const modalOverlay = document.getElementById('modal-overlay');
+const modalClose   = document.getElementById('modal-close');
+const heartBtn     = document.getElementById('heart-btn');
+
+function openModal() {
+  modalOverlay.classList.add('open');
+  window.startModalHearts();
+}
+
+function closeModal() {
+  modalOverlay.classList.remove('open');
+  window.stopModalHearts();
+}
+
+heartBtn.addEventListener('click', openModal);
+modalClose.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ═══════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════ */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+revealEls.forEach(el => revealObs.observe(el));
+</script>
+</body>
+</html>
